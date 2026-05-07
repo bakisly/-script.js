@@ -1,0 +1,22 @@
+const form = document.getElementById("applyForm");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+
+  status.innerText = "Sending application...";
+
+  const res = await fetch("/api/apply", {
+    method: "POST",
+    body: formData
+  });
+
+  if (res.ok) {
+    status.innerText = "Application sent successfully!";
+    form.reset();
+  } else {
+    status.innerText = "Error sending application.";
+  }
+});
